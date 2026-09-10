@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es-AR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Biblioteca privada de materias y materiales de estudio de Héctor."><meta name="theme-color" content="#10243b"><meta name="robots" content="noindex, nofollow"><title>Materia · Biblioteca privada</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="library.css"><link rel="stylesheet" href="auth.css"><script src="config.js"></script><script type="module" src="app.js"></script></head>
+<body>
+
+<section class="gate" id="gate" hidden>
+  <div class="gate-card">
+    <span class="brand"><span class="brand-mark">m<span>·</span></span>materia</span>
+    <h1 id="gate-title">Entrá a tu biblioteca</h1>
+    <p class="gate-intro" id="gate-intro">Tus materiales son privados. Nadie más que vos puede verlos.</p>
+    <p class="gate-error" id="gate-error" hidden></p>
+    <form id="login-form">
+      <label class="field"><span>Email</span><input id="email" type="email" autocomplete="username" required></label>
+      <label class="field"><span>Contraseña</span><input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary" type="submit" id="login-button">Entrar</button>
+    </form>
+    <p class="gate-step" id="gate-step" hidden></p>
+    <p class="gate-note">Si olvidaste la contraseña, se restablece desde el panel de Supabase, en Authentication → Users.</p>
+  </div>
+</section>
+
+<aside class="sidebar">
+  <a class="brand" href="./" aria-label="Materia, inicio"><span class="brand-mark">m<span>·</span></span>materia</a>
+  <p class="side-caption">BIBLIOTECA DE HÉCTOR</p>
+  <nav aria-label="Vista principal"><button class="nav active" data-mode="materias" aria-pressed="true"><span aria-hidden="true">▦</span> Explorar materias</button><button class="nav" data-mode="trabajo" aria-pressed="false"><span aria-hidden="true">⌕</span> Resolver una tarea</button></nav>
+  <div class="side-section"><p class="side-caption">AÑOS Y ETAPAS</p><div id="areas"><span class="loading-side">Leyendo biblioteca…</span></div></div>
+  <div class="side-note"><span class="note-icon" aria-hidden="true">↗</span><strong>De la teoría a la práctica</strong><p>Encontrá el conocimiento detrás de lo que necesitás hacer.</p></div>
+  <div class="side-footer"><span class="avatar">H</span><div>Tu espacio privado<small id="side-count">Cargando materiales</small></div></div>
+</aside>
+
+<div class="workspace"><header class="topbar"><span>Siglo 21 / <strong id="breadcrumb">Explorar materias</strong></span><span class="topbar-right"><span class="demo-badge" id="index-status">CARGANDO ÍNDICE</span><button class="signout" id="signout" hidden>Salir</button></span></header>
+<main>
+  <div class="heading"><div><p class="eyebrow">TODO TU MATERIAL EN UN SOLO LUGAR</p><h1 id="title">¿Qué querés aprender hoy?</h1><p id="subtitle">Buscá en tus materias, libros y apuntes, y descubrí cómo aplicarlos en el trabajo.</p></div><div class="catalog-count"><strong id="file-total">—</strong><span>archivos disponibles</span></div></div>
+  <section class="search-surface" aria-label="Buscar conocimientos"><form id="search-form"><label for="search" id="search-label">Buscá una materia, un contenido o algo que necesitás resolver</label><div class="search-row"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Ej. exportaciones, incoterms, estadística, stock…" autocomplete="off"><button class="primary" type="submit">Buscar <span aria-hidden="true">→</span></button></div></form><div class="suggestions"><span>Probá con</span><button data-query="exportaciones">Exportaciones</button><button data-query="incoterms">Incoterms</button><button data-query="cadena de suministro">Cadena de suministro</button><button data-query="estadística">Estadística</button></div></section>
+  <div class="catalog-toolbar"><div><h2 id="results-title">Explorá tus materias</h2><p id="results-count" role="status" aria-live="polite">Preparando el catálogo…</p></div><div class="filters"><label for="university">Tipo de archivo<select id="university"><option value="">Todos los formatos</option><option value="PDF">PDF</option><option value="DOCX">Word</option><option value="PPTX">Presentación</option></select></label><button id="reset" class="reset" hidden>Limpiar filtros</button></div></div>
+  <div class="data-note"><span aria-hidden="true">ⓘ</span><p><strong>Biblioteca privada en la nube.</strong> Al buscar, el texto completo de cada documento se consulta en el servidor y se muestra el fragmento exacto donde aparece lo que buscaste.</p></div>
+  <section id="results" class="cards" aria-label="Materias encontradas"></section>
+  <footer class="main-footer"><span>MATERIA <span aria-hidden="true">/</span> DEL CONOCIMIENTO A LA ACCIÓN</span><span>Una materia. Muchas formas de aplicarla.</span></footer>
+</main></div>
+
+<dialog id="detail" aria-labelledby="detail-title"><div id="detail-content"></div><button class="close" aria-label="Cerrar detalle" id="close-detail">×</button></dialog>
+<dialog id="reader" aria-labelledby="reader-title"><div id="reader-content"></div><button class="close" aria-label="Cerrar lectura" id="close-reader">×</button></dialog>
+</body></html>

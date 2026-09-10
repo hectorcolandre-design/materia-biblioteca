@@ -1,0 +1,30 @@
+/* Pantalla de acceso y avisos de sesion, sobre la paleta de styles.css */
+.gate[hidden]{display:none}
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#10243b;padding:24px;overflow-y:auto}
+.gate-card{width:100%;max-width:396px;background:#fff;border-radius:14px;padding:38px 34px;box-shadow:0 30px 90px #03122c66}
+.gate .brand{color:#10243b;margin:0 0 30px;font-size:27px}
+.gate .brand-mark{border-color:#b9c7d6}
+.gate .brand-mark>span{color:#2a9c78}
+.gate h1{font-size:23px;letter-spacing:-.5px;margin:0 0 8px}
+.gate-intro{font-size:14px;color:var(--muted);line-height:1.6;margin:0 0 26px}
+.field{display:block;margin-bottom:16px}
+.field span{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:#33475f}
+.field input{width:100%;border:1px solid #d3ddf2;border-radius:8px;padding:12px 14px;font-size:15px;background:#fbfcfe;color:#1a2b40}
+.field input:focus{outline:2px solid #719aff;outline-offset:1px;background:#fff}
+.gate .primary{width:100%;justify-content:center;padding:13px;margin-top:6px}
+.gate .primary[disabled]{opacity:.6;cursor:progress}
+.gate-error{background:#fdf0f0;border:1px solid #f2d4d4;color:#8f3d3d;font-size:13px;line-height:1.6;border-radius:8px;padding:11px 13px;margin:0 0 18px}
+.gate-note{font-size:12px;color:#7b8a9e;line-height:1.65;margin:24px 0 0;border-top:1px solid var(--line);padding-top:16px}
+.signout{border:1px solid #d9e1eb;background:#fff;color:#44566d;border-radius:6px;padding:8px 12px;font-size:12px;font-weight:600}
+.signout:hover{background:#f2f6fb}
+.topbar-right{display:flex;align-items:center;gap:12px}
+
+/* Fragmentos devueltos por la busqueda full-text de Postgres */
+.excerpts{margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
+.excerpt{background:#f7f9fc;border-left:2px solid #9db8dd;padding:9px 11px;font-size:13px;line-height:1.6;color:#46586e;border-radius:0 5px 5px 0}
+.excerpt b{background:#ffeeba;color:#4a3a10;font-weight:700;padding:0 1px;border-radius:2px}
+.excerpt .excerpt-src{display:block;font-size:11px;color:#8091a5;margin-top:5px}
+.card .excerpts{margin-bottom:16px}
+.searching{color:#5b7189;font-size:14px}
+
+.gate-step{margin:14px 0 0;padding:10px 12px;background:#eef3fb;border:1px solid #dbe5f2;border-radius:7px;font-size:12px;line-height:1.6;color:#3c5573;word-break:break-word}
