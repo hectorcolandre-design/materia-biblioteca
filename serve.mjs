@@ -9,8 +9,12 @@ const allowed = {
   '/': 'index.html', '/index.html': 'index.html',
   '/config.js': 'config.js', '/app.js': 'app.js',
   '/styles.css': 'styles.css', '/library.css': 'library.css', '/auth.css': 'auth.css',
+  '/manifest.webmanifest': 'manifest.webmanifest',
+  '/icons/icon-192.png': 'icons/icon-192.png', '/icons/icon-512.png': 'icons/icon-512.png',
+  '/icons/icon-maskable-512.png': 'icons/icon-maskable-512.png', '/icons/apple-touch-icon.png': 'icons/apple-touch-icon.png',
 };
-const mime = {html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8'};
+const mime = {html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8',
+  webmanifest: 'application/manifest+json', png: 'image/png'};
 
 const server = http.createServer(async (req, res) => {
   const file = allowed[new URL(req.url, 'http://localhost').pathname];

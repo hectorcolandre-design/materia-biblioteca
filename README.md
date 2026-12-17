@@ -36,6 +36,8 @@ listas vacías.
 | `styles.css` | Diseño general |
 | `library.css` | Fichas de documento y lector |
 | `auth.css` | Pantalla de acceso y fragmentos de búsqueda |
+| `manifest.webmanifest` | Nombre, colores e íconos para instalarla como app |
+| `icons/` | Íconos de la app para iPhone y Android |
 
 ## Cómo funciona la búsqueda
 
@@ -44,6 +46,18 @@ cargados. Al escribir una consulta, se llama a la función
 `search_private_library` de Postgres, que busca en el texto completo de todas
 las páginas y devuelve el fragmento exacto donde aparece el término, con la
 coincidencia resaltada y el número de página.
+
+## Instalarla en el teléfono
+
+La página se puede instalar como una app, con su ícono en la pantalla de inicio. Se abre a pantalla
+completa, sin la barra del navegador. Lo que lo hace posible es `manifest.webmanifest` y los íconos
+de la carpeta `icons/`.
+
+- **iPhone:** abrir la página en Safari → botón Compartir → "Agregar a pantalla de inicio".
+- **Android:** abrir la página en Chrome → menú ⋮ → "Instalar app" o "Agregar a la pantalla principal".
+
+La app instalada guarda su propia sesión: la primera vez hay que entrar con el usuario y la contraseña.
+Necesita internet, porque los documentos están en Supabase.
 
 ## Correrlo local
 
